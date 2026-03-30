@@ -1,4 +1,4 @@
-import "@opentui/solid/runtime-plugin-support"
+import "../../../../../node_modules/@opentui/solid/scripts/runtime-plugin-support.ts"
 import {
   type TuiDispose,
   type TuiPlugin,
