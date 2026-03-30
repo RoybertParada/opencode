@@ -1,4 +1,5 @@
 import type { MiddlewareHandler } from "hono"
+import type { UpgradeWebSocket } from "hono/ws"
 import { getAdaptor } from "@/control-plane/adaptors"
 import { WorkspaceID } from "@/control-plane/schema"
 import { Workspace } from "@/control-plane/workspace"
@@ -24,7 +25,13 @@ function local(method: string, path: string) {
   return false
 }
 
-const routes = lazy(() => InstanceRoutes())
+let upgrade: UpgradeWebSocket | undefined
+
+export function setUpgradeWebSocket(next: UpgradeWebSocket) {
+  upgrade = next
+}
+
+const routes = lazy(() => InstanceRoutes(undefined, upgrade))
 
 export const WorkspaceRouterMiddleware: MiddlewareHandler = async (c) => {
   const raw = c.req.query("directory") || c.req.header("x-opencode-directory") || process.cwd()
